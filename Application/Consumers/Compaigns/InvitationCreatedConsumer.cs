@@ -27,6 +27,7 @@ public class InvitationCreatedConsumer : IConsumer<InvitationCreatedEvent>
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error sending email");
+            throw;
         }
 
     }

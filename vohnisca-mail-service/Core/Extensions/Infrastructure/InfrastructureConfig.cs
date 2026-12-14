@@ -30,6 +30,7 @@ public static class InfrastructureConfig
                 });
                 cfg.ReceiveEndpoint("invitation-created", e =>
                 {
+                    e.UseMessageRetry(r => r.Intervals(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(5)));
                     e.ConfigureConsumer<InvitationCreatedConsumer>(context);
                 });
                 cfg.ConfigureEndpoints(context);
